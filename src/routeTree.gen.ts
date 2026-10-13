@@ -12,6 +12,10 @@ import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as WorkspaceRouteImport } from './routes/_workspace'
 import { Route as WorkspaceDashboardRouteImport } from './routes/_workspace.dashboard'
+import { Route as WorkspaceReportsRouteImport } from './routes/_workspace.reports'
+import { Route as WorkspaceAdminAuditRouteImport } from './routes/_workspace.admin.audit'
+import { Route as WorkspaceAdminSettingsRouteImport } from './routes/_workspace.admin.settings'
+import { Route as WorkspaceAdminUsersRouteImport } from './routes/_workspace.admin.users'
 import { Route as WorkspaceKbIndexRouteImport } from './routes/_workspace.kb.index'
 import { Route as WorkspaceKbArticleIdRouteImport } from './routes/_workspace.kb.$articleId'
 import { Route as WorkspaceTicketsIndexRouteImport } from './routes/_workspace.tickets.index'
@@ -30,6 +34,26 @@ const WorkspaceRoute = WorkspaceRouteImport.update({
 const WorkspaceDashboardRoute = WorkspaceDashboardRouteImport.update({
   id: '/dashboard',
   path: '/dashboard',
+  getParentRoute: () => WorkspaceRoute,
+} as any)
+const WorkspaceReportsRoute = WorkspaceReportsRouteImport.update({
+  id: '/reports',
+  path: '/reports',
+  getParentRoute: () => WorkspaceRoute,
+} as any)
+const WorkspaceAdminAuditRoute = WorkspaceAdminAuditRouteImport.update({
+  id: '/admin/audit',
+  path: '/admin/audit',
+  getParentRoute: () => WorkspaceRoute,
+} as any)
+const WorkspaceAdminSettingsRoute = WorkspaceAdminSettingsRouteImport.update({
+  id: '/admin/settings',
+  path: '/admin/settings',
+  getParentRoute: () => WorkspaceRoute,
+} as any)
+const WorkspaceAdminUsersRoute = WorkspaceAdminUsersRouteImport.update({
+  id: '/admin/users',
+  path: '/admin/users',
   getParentRoute: () => WorkspaceRoute,
 } as any)
 const WorkspaceKbIndexRoute = WorkspaceKbIndexRouteImport.update({
@@ -62,6 +86,10 @@ const WorkspaceTicketsNewRoute = WorkspaceTicketsNewRouteImport.update({
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/dashboard': typeof WorkspaceDashboardRoute
+  '/reports': typeof WorkspaceReportsRoute
+  '/admin/audit': typeof WorkspaceAdminAuditRoute
+  '/admin/settings': typeof WorkspaceAdminSettingsRoute
+  '/admin/users': typeof WorkspaceAdminUsersRoute
   '/kb/$articleId': typeof WorkspaceKbArticleIdRoute
   '/tickets/$ticketId': typeof WorkspaceTicketsTicketIdRoute
   '/tickets/new': typeof WorkspaceTicketsNewRoute
@@ -71,6 +99,10 @@ export interface FileRoutesByFullPath {
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/dashboard': typeof WorkspaceDashboardRoute
+  '/reports': typeof WorkspaceReportsRoute
+  '/admin/audit': typeof WorkspaceAdminAuditRoute
+  '/admin/settings': typeof WorkspaceAdminSettingsRoute
+  '/admin/users': typeof WorkspaceAdminUsersRoute
   '/kb/$articleId': typeof WorkspaceKbArticleIdRoute
   '/tickets/$ticketId': typeof WorkspaceTicketsTicketIdRoute
   '/tickets/new': typeof WorkspaceTicketsNewRoute
@@ -82,6 +114,10 @@ export interface FileRoutesById {
   '/': typeof IndexRoute
   '/_workspace': typeof WorkspaceRouteWithChildren
   '/_workspace/dashboard': typeof WorkspaceDashboardRoute
+  '/_workspace/reports': typeof WorkspaceReportsRoute
+  '/_workspace/admin/audit': typeof WorkspaceAdminAuditRoute
+  '/_workspace/admin/settings': typeof WorkspaceAdminSettingsRoute
+  '/_workspace/admin/users': typeof WorkspaceAdminUsersRoute
   '/_workspace/kb/$articleId': typeof WorkspaceKbArticleIdRoute
   '/_workspace/tickets/$ticketId': typeof WorkspaceTicketsTicketIdRoute
   '/_workspace/tickets/new': typeof WorkspaceTicketsNewRoute
@@ -93,6 +129,10 @@ export interface FileRouteTypes {
   fullPaths:
     | '/'
     | '/dashboard'
+    | '/reports'
+    | '/admin/audit'
+    | '/admin/settings'
+    | '/admin/users'
     | '/kb/$articleId'
     | '/tickets/$ticketId'
     | '/tickets/new'
@@ -102,6 +142,10 @@ export interface FileRouteTypes {
   to:
     | '/'
     | '/dashboard'
+    | '/reports'
+    | '/admin/audit'
+    | '/admin/settings'
+    | '/admin/users'
     | '/kb/$articleId'
     | '/tickets/$ticketId'
     | '/tickets/new'
@@ -112,6 +156,10 @@ export interface FileRouteTypes {
     | '/'
     | '/_workspace'
     | '/_workspace/dashboard'
+    | '/_workspace/reports'
+    | '/_workspace/admin/audit'
+    | '/_workspace/admin/settings'
+    | '/_workspace/admin/users'
     | '/_workspace/kb/$articleId'
     | '/_workspace/tickets/$ticketId'
     | '/_workspace/tickets/new'
@@ -145,6 +193,34 @@ declare module '@tanstack/react-router' {
       path: '/dashboard'
       fullPath: '/dashboard'
       preLoaderRoute: typeof WorkspaceDashboardRouteImport
+      parentRoute: typeof WorkspaceRoute
+    }
+    '/_workspace/reports': {
+      id: '/_workspace/reports'
+      path: '/reports'
+      fullPath: '/reports'
+      preLoaderRoute: typeof WorkspaceReportsRouteImport
+      parentRoute: typeof WorkspaceRoute
+    }
+    '/_workspace/admin/audit': {
+      id: '/_workspace/admin/audit'
+      path: '/admin/audit'
+      fullPath: '/admin/audit'
+      preLoaderRoute: typeof WorkspaceAdminAuditRouteImport
+      parentRoute: typeof WorkspaceRoute
+    }
+    '/_workspace/admin/settings': {
+      id: '/_workspace/admin/settings'
+      path: '/admin/settings'
+      fullPath: '/admin/settings'
+      preLoaderRoute: typeof WorkspaceAdminSettingsRouteImport
+      parentRoute: typeof WorkspaceRoute
+    }
+    '/_workspace/admin/users': {
+      id: '/_workspace/admin/users'
+      path: '/admin/users'
+      fullPath: '/admin/users'
+      preLoaderRoute: typeof WorkspaceAdminUsersRouteImport
       parentRoute: typeof WorkspaceRoute
     }
     '/_workspace/kb/': {
@@ -187,6 +263,10 @@ declare module '@tanstack/react-router' {
 
 interface WorkspaceRouteChildren {
   WorkspaceDashboardRoute: typeof WorkspaceDashboardRoute
+  WorkspaceReportsRoute: typeof WorkspaceReportsRoute
+  WorkspaceAdminAuditRoute: typeof WorkspaceAdminAuditRoute
+  WorkspaceAdminSettingsRoute: typeof WorkspaceAdminSettingsRoute
+  WorkspaceAdminUsersRoute: typeof WorkspaceAdminUsersRoute
   WorkspaceKbArticleIdRoute: typeof WorkspaceKbArticleIdRoute
   WorkspaceTicketsTicketIdRoute: typeof WorkspaceTicketsTicketIdRoute
   WorkspaceTicketsNewRoute: typeof WorkspaceTicketsNewRoute
@@ -196,6 +276,10 @@ interface WorkspaceRouteChildren {
 
 const WorkspaceRouteChildren: WorkspaceRouteChildren = {
   WorkspaceDashboardRoute: WorkspaceDashboardRoute,
+  WorkspaceReportsRoute: WorkspaceReportsRoute,
+  WorkspaceAdminAuditRoute: WorkspaceAdminAuditRoute,
+  WorkspaceAdminSettingsRoute: WorkspaceAdminSettingsRoute,
+  WorkspaceAdminUsersRoute: WorkspaceAdminUsersRoute,
   WorkspaceKbArticleIdRoute: WorkspaceKbArticleIdRoute,
   WorkspaceTicketsTicketIdRoute: WorkspaceTicketsTicketIdRoute,
   WorkspaceTicketsNewRoute: WorkspaceTicketsNewRoute,

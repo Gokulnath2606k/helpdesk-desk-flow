@@ -43,7 +43,7 @@ export function allowedTransitions(ticket: Ticket, role: Role, now: number, reop
 
 /** Employees may reopen resolved (not closed) tickets within the reopen window. */
 export function canReopen(ticket: Ticket, now: number, reopenWindowDays: number): boolean {
-  if (ticket.status !== "resolved" || !ticket.resolvedAt) return false;
+  if (ticket.status !== "resolved" || ticket.resolvedAt == null) return false;
   return now - ticket.resolvedAt <= reopenWindowDays * 86_400_000;
 }
 

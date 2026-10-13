@@ -12,7 +12,10 @@ import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as WorkspaceRouteImport } from './routes/_workspace'
 import { Route as WorkspaceDashboardRouteImport } from './routes/_workspace.dashboard'
+import { Route as WorkspaceKbIndexRouteImport } from './routes/_workspace.kb.index'
+import { Route as WorkspaceKbArticleIdRouteImport } from './routes/_workspace.kb.$articleId'
 import { Route as WorkspaceTicketsIndexRouteImport } from './routes/_workspace.tickets.index'
+import { Route as WorkspaceTicketsTicketIdRouteImport } from './routes/_workspace.tickets.$ticketId'
 import { Route as WorkspaceTicketsNewRouteImport } from './routes/_workspace.tickets.new'
 
 const IndexRoute = IndexRouteImport.update({
@@ -29,11 +32,27 @@ const WorkspaceDashboardRoute = WorkspaceDashboardRouteImport.update({
   path: '/dashboard',
   getParentRoute: () => WorkspaceRoute,
 } as any)
+const WorkspaceKbIndexRoute = WorkspaceKbIndexRouteImport.update({
+  id: '/kb/',
+  path: '/kb/',
+  getParentRoute: () => WorkspaceRoute,
+} as any)
+const WorkspaceKbArticleIdRoute = WorkspaceKbArticleIdRouteImport.update({
+  id: '/kb/$articleId',
+  path: '/kb/$articleId',
+  getParentRoute: () => WorkspaceRoute,
+} as any)
 const WorkspaceTicketsIndexRoute = WorkspaceTicketsIndexRouteImport.update({
   id: '/tickets/',
   path: '/tickets/',
   getParentRoute: () => WorkspaceRoute,
 } as any)
+const WorkspaceTicketsTicketIdRoute =
+  WorkspaceTicketsTicketIdRouteImport.update({
+    id: '/tickets/$ticketId',
+    path: '/tickets/$ticketId',
+    getParentRoute: () => WorkspaceRoute,
+  } as any)
 const WorkspaceTicketsNewRoute = WorkspaceTicketsNewRouteImport.update({
   id: '/tickets/new',
   path: '/tickets/new',
@@ -43,13 +62,19 @@ const WorkspaceTicketsNewRoute = WorkspaceTicketsNewRouteImport.update({
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/dashboard': typeof WorkspaceDashboardRoute
+  '/kb/$articleId': typeof WorkspaceKbArticleIdRoute
+  '/tickets/$ticketId': typeof WorkspaceTicketsTicketIdRoute
   '/tickets/new': typeof WorkspaceTicketsNewRoute
+  '/kb/': typeof WorkspaceKbIndexRoute
   '/tickets/': typeof WorkspaceTicketsIndexRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/dashboard': typeof WorkspaceDashboardRoute
+  '/kb/$articleId': typeof WorkspaceKbArticleIdRoute
+  '/tickets/$ticketId': typeof WorkspaceTicketsTicketIdRoute
   '/tickets/new': typeof WorkspaceTicketsNewRoute
+  '/kb': typeof WorkspaceKbIndexRoute
   '/tickets': typeof WorkspaceTicketsIndexRoute
 }
 export interface FileRoutesById {
@@ -57,20 +82,40 @@ export interface FileRoutesById {
   '/': typeof IndexRoute
   '/_workspace': typeof WorkspaceRouteWithChildren
   '/_workspace/dashboard': typeof WorkspaceDashboardRoute
+  '/_workspace/kb/$articleId': typeof WorkspaceKbArticleIdRoute
+  '/_workspace/tickets/$ticketId': typeof WorkspaceTicketsTicketIdRoute
   '/_workspace/tickets/new': typeof WorkspaceTicketsNewRoute
+  '/_workspace/kb/': typeof WorkspaceKbIndexRoute
   '/_workspace/tickets/': typeof WorkspaceTicketsIndexRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/' | '/dashboard' | '/tickets/new' | '/tickets/'
+  fullPaths:
+    | '/'
+    | '/dashboard'
+    | '/kb/$articleId'
+    | '/tickets/$ticketId'
+    | '/tickets/new'
+    | '/kb/'
+    | '/tickets/'
   fileRoutesByTo: FileRoutesByTo
-  to: '/' | '/dashboard' | '/tickets/new' | '/tickets'
+  to:
+    | '/'
+    | '/dashboard'
+    | '/kb/$articleId'
+    | '/tickets/$ticketId'
+    | '/tickets/new'
+    | '/kb'
+    | '/tickets'
   id:
     | '__root__'
     | '/'
     | '/_workspace'
     | '/_workspace/dashboard'
+    | '/_workspace/kb/$articleId'
+    | '/_workspace/tickets/$ticketId'
     | '/_workspace/tickets/new'
+    | '/_workspace/kb/'
     | '/_workspace/tickets/'
   fileRoutesById: FileRoutesById
 }
@@ -102,11 +147,32 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof WorkspaceDashboardRouteImport
       parentRoute: typeof WorkspaceRoute
     }
+    '/_workspace/kb/': {
+      id: '/_workspace/kb/'
+      path: '/kb'
+      fullPath: '/kb/'
+      preLoaderRoute: typeof WorkspaceKbIndexRouteImport
+      parentRoute: typeof WorkspaceRoute
+    }
+    '/_workspace/kb/$articleId': {
+      id: '/_workspace/kb/$articleId'
+      path: '/kb/$articleId'
+      fullPath: '/kb/$articleId'
+      preLoaderRoute: typeof WorkspaceKbArticleIdRouteImport
+      parentRoute: typeof WorkspaceRoute
+    }
     '/_workspace/tickets/': {
       id: '/_workspace/tickets/'
       path: '/tickets'
       fullPath: '/tickets/'
       preLoaderRoute: typeof WorkspaceTicketsIndexRouteImport
+      parentRoute: typeof WorkspaceRoute
+    }
+    '/_workspace/tickets/$ticketId': {
+      id: '/_workspace/tickets/$ticketId'
+      path: '/tickets/$ticketId'
+      fullPath: '/tickets/$ticketId'
+      preLoaderRoute: typeof WorkspaceTicketsTicketIdRouteImport
       parentRoute: typeof WorkspaceRoute
     }
     '/_workspace/tickets/new': {
@@ -121,13 +187,19 @@ declare module '@tanstack/react-router' {
 
 interface WorkspaceRouteChildren {
   WorkspaceDashboardRoute: typeof WorkspaceDashboardRoute
+  WorkspaceKbArticleIdRoute: typeof WorkspaceKbArticleIdRoute
+  WorkspaceTicketsTicketIdRoute: typeof WorkspaceTicketsTicketIdRoute
   WorkspaceTicketsNewRoute: typeof WorkspaceTicketsNewRoute
+  WorkspaceKbIndexRoute: typeof WorkspaceKbIndexRoute
   WorkspaceTicketsIndexRoute: typeof WorkspaceTicketsIndexRoute
 }
 
 const WorkspaceRouteChildren: WorkspaceRouteChildren = {
   WorkspaceDashboardRoute: WorkspaceDashboardRoute,
+  WorkspaceKbArticleIdRoute: WorkspaceKbArticleIdRoute,
+  WorkspaceTicketsTicketIdRoute: WorkspaceTicketsTicketIdRoute,
   WorkspaceTicketsNewRoute: WorkspaceTicketsNewRoute,
+  WorkspaceKbIndexRoute: WorkspaceKbIndexRoute,
   WorkspaceTicketsIndexRoute: WorkspaceTicketsIndexRoute,
 }
 

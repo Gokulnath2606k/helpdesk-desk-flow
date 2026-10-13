@@ -5,10 +5,11 @@ import { formatDistanceToNow } from "date-fns";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { useHD, useNow, useVisibleTickets } from "@/lib/hd/store";
-import { slaInfo, STATUS_LABEL, formatDuration } from "@/lib/hd/rules";
+import { slaInfo, formatDuration } from "@/lib/hd/rules";
 import { PageHeader, PriorityBadge, SlaBadge, StatCard, StatusBadge } from "@/components/hd/badges";
 import type { Ticket } from "@/lib/hd/types";
 import { useState } from "react";
+import { useKpis, CHART_COLORS } from "@/lib/hd/kpis";
 
 export const Route = createFileRoute("/_workspace/dashboard")({
   head: () => ({
@@ -165,22 +166,6 @@ function AgentDash() {
       </div>
     </div>
   );
-}
-
-const CHART_COLORS = ["var(--chart-1)", "var(--chart-2)", "var(--chart-3)", "var(--chart-4)", "var(--chart-5)", "var(--muted-foreground)"];
-
-export function useKpis() {
-  const { state } = useHD();
-  const now = useNow();
-  const t = state.tickets;
-  const done = t.filter((x) => x.resolvedAt);
-  const avgRes = done.length ? done.reduce((s, x) => s + (x.resolvedAt! - x.createdAt), 0) / done.length : 0;
-  const fcr = done.length ? Math.round((done.filter((x) => x.comments.filter((c) => !c.internal).length <= 1).length / done.length) * 100) : 0;
-  const slaMet = done.filter((x) => slaInfo(x, state.sla, now).state === "met").length;
-  const compliance = done.length ? Math.round((slaMet / done.length) * 100) : 100;
-  const byStatus = (["new", "open", "pending", "resolved", "closed"] as const).map((s) => ({ name: STATUS_LABEL[s], value: t.filter((x) => x.status === s).length }));
-  const byCategory = state.categories.map((c) => ({ name: c.name, value: t.filter((x) => x.category === c.name).length }));
-  return { now, total: t.length, avgRes, fcr, compliance, byStatus, byCategory };
 }
 
 function AdminDash() {

@@ -3,6 +3,7 @@ import { CheckCircle2, Download, Gauge, Inbox, Timer } from "lucide-react";
 import { Bar, BarChart, CartesianGrid, Cell, Legend, Line, LineChart, Pie, PieChart, ResponsiveContainer, Tooltip, XAxis, YAxis } from "recharts";
 import { PageHeader, NoAccess, StatCard } from "@/components/hd/badges";
 import { Button } from "@/components/ui/button";
+import { ReportInsights } from "@/components/hd/report-insights";
 import { useHD } from "@/lib/hd/store";
 import { useKpis, CHART_COLORS } from "@/lib/hd/kpis";
 import { downloadCsv, formatDuration, PRIORITY_LABEL, slaInfo, STATUS_LABEL } from "@/lib/hd/rules";
@@ -51,6 +52,7 @@ function Page() {
         <StatCard label="SLA compliance" value={`${k.compliance}%`} icon={Gauge} tone={k.compliance >= 90 ? "success" : "warning"} />
         <StatCard label="First contact res." value={`${k.fcr}%`} icon={CheckCircle2} tone="success" />
       </div>
+      <ReportInsights />
       <div className="grid gap-4 lg:grid-cols-2">
         <Chart title="Created vs resolved (10 days)">
           <LineChart data={k.days}><CartesianGrid strokeDasharray="3 3" stroke="var(--border)" /><XAxis dataKey="name" fontSize={11} /><YAxis allowDecimals={false} fontSize={11} /><Tooltip /><Legend /><Line dataKey="created" stroke="var(--chart-1)" strokeWidth={2} /><Line dataKey="resolved" stroke="var(--chart-2)" strokeWidth={2} /></LineChart>

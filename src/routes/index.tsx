@@ -17,6 +17,8 @@ export const Route = createFileRoute("/")({
       { name: "description", content: "Sign in to HelpDesk Pro, the enterprise IT ticket management system." },
       { property: "og:title", content: "Sign in — HelpDesk Pro" },
       { property: "og:description", content: "Report IT issues, track SLAs and resolve tickets faster." },
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary" },
     ],
   }),
   component: Login,
@@ -29,7 +31,11 @@ function Login() {
   const [password, setPassword] = useState("");
 
   useEffect(() => {
-    if (ready && user) navigate({ to: "/dashboard" });
+    if (ready && user) {
+      const returnToReports = sessionStorage.getItem("helpdesk-ai-return") === "/reports";
+      sessionStorage.removeItem("helpdesk-ai-return");
+      navigate({ to: returnToReports ? "/reports" : "/dashboard" });
+    }
   }, [ready, user, navigate]);
 
   const submit = (e: React.FormEvent) => {

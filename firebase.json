@@ -1,0 +1,21 @@
+{
+  "hosting": {
+    
+    "site": "helpdesk-pro-360",
+    "public": ".output/public",
+    "ignore": [
+      "firebase.json",
+      "**/.*",
+      "**/node_modules/**"
+    ],
+    "rewrites": [
+      {
+        "source": "**",
+        "run": {
+          "serviceId": "helpdesk-pro-360",
+          "region": "us-central1"
+        }
+      }
+    ]
+  }
+}

@@ -1,0 +1,10 @@
+.env
+.env.*
+!.env.example
+.git
+.firebase
+node_modules
+.output
+.tanstack
+.wrangler
+dist
